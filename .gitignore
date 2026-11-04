@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+# Virtual environments
+.venv/
+venv/
+env/
+# Data, models and generated outputs are produced on your machine and are never committed
+data/raw/*
+data/processed/*
+models/*
+models_v2/
+tmp/
+reports/figures/*
+!reports/figures/screenshots/
+!reports/figures/screenshots/*.png
+reports/metrics/*
+!**/.gitkeep
+# Scratch prompts and MS Word prompt files
+*.docx
+*PROMPT*.md
+# Demo samples made from the official test files (see README)
+app/sample_data/official_test_*
+# Editors, OS, secrets
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
+*.zip

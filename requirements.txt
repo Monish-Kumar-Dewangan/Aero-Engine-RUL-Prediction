@@ -1,0 +1,16 @@
+# Third-party packages imported by this project (checked by an AST scan of every .py file),
+# pinned to the verified Windows Python 3.13.1 environment (.venv).
+numpy==2.5.4
+pandas==3.1.1
+tabulate==0.10.0
+scikit-learn==1.9.1
+xgboost==3.4.1
+joblib==1.6.0
+pyyaml==6.0.3
+matplotlib==3.11.2
+streamlit==1.67.0
+pytest==9.2.0
+
+# OPTIONAL (not needed by default): only for the deep model, when deep.enabled is true in config.yaml.
+# The project runs without it; every torch import is lazy. Install from https://pytorch.org if you want it.
+# torch
