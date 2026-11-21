@@ -1,0 +1,2 @@
+subset,model_a,model_b,metric,rmse_a_point,rmse_b_point,point_diff,bootstrap_mean_diff,bootstrap_std,ci_lower,ci_upper,p_value_a_le_b,n_resamples,seed
+FD001,random_forest,xgboost,rmse_diff_a_minus_b,14.447461020782216,13.015405134742245,1.4320558860399704,1.4493184147957054,0.6267313866868559,0.25066930572003215,2.663803069282713,0.0105,2000,42
