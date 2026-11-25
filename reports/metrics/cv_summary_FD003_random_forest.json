@@ -1,0 +1,48 @@
+{
+  "model": "random_forest",
+  "subset": "FD003",
+  "val_metrics_note": "optimistic: validation cuts were used for early stopping and selection; with a small validation pool the cut-based RMSE is noisy",
+  "val_cut_rmse": 14.843616889161627,
+  "val_window_rmse": 12.335094861140327,
+  "val_cut_metrics": {
+    "mae": 9.804254937639584,
+    "rmse": 14.843616889161627,
+    "r2": 0.8683034474078104,
+    "nasa_score_sum": 3657.40766747425,
+    "nasa_score_mean": 6.095679445790417,
+    "n_samples": 600
+  },
+  "val_window_metrics": {
+    "mae": 7.734754535123865,
+    "rmse": 12.335094861140327,
+    "r2": 0.9098125290091281,
+    "nasa_score_sum": 16965.441611107097,
+    "nasa_score_mean": 3.6516232481935207,
+    "n_samples": 4646
+  },
+  "best_n_estimators": null,
+  "best_epochs": null,
+  "n_cv_pool_engines": 80,
+  "n_val_pool_engines": 20,
+  "best_params": {},
+  "cv_window_rmse_mean": 13.925193356645213,
+  "cv_window_rmse_std": 1.0756846333881083,
+  "cv_cut_rmse_mean": 15.80513190024843,
+  "cv_cut_rmse_std": 1.6825887537498787,
+  "cv_window_rmse_folds": [
+    13.117276227620613,
+    13.575724880744456,
+    14.636944921184943,
+    15.422303569241077,
+    12.873717184434973
+  ],
+  "cv_cut_rmse_folds": [
+    13.188991502244601,
+    17.230480435345726,
+    16.293626980785664,
+    17.14708117946216,
+    15.165479403403998
+  ],
+  "n_folds": 5,
+  "oof_note": "out-of-fold predictions exist only for cv_pool engines, never for val_pool engines"
+}

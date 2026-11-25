@@ -1,0 +1,136 @@
+{
+  "seed": 42,
+  "subset": "FD001",
+  "model": "xgboost",
+  "tuned_params": {},
+  "versions": {
+    "python": "3.13.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0",
+    "PyYAML": "6.0.3"
+  },
+  "config": {
+    "seed": 42,
+    "subset": "FD001",
+    "rul_cap": 125,
+    "window_size": 30,
+    "constant_std_threshold": 1e-06,
+    "condition_clusters": {
+      "FD001": 1,
+      "FD002": 6,
+      "FD003": 1,
+      "FD004": 6
+    },
+    "val_fraction": 0.2,
+    "cv_folds": 5,
+    "cuts_per_engine": 10,
+    "val_cuts_per_engine": 30,
+    "cut_min_history": 30,
+    "models": [
+      "ridge",
+      "random_forest",
+      "xgboost"
+    ],
+    "allow_partial_models": false,
+    "reference_models": [
+      "dummy_mean"
+    ],
+    "selection": {
+      "complexity_order": [
+        "ridge",
+        "random_forest",
+        "xgboost",
+        "deep_cnn",
+        "deep_lstm"
+      ]
+    },
+    "ridge": {
+      "alpha": 1.0
+    },
+    "random_forest": {
+      "n_estimators": 200,
+      "max_depth": 15,
+      "min_samples_leaf": 5,
+      "n_jobs": -1
+    },
+    "xgboost": {
+      "n_estimators": 1000,
+      "learning_rate": 0.05,
+      "max_depth": 5,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "early_stopping_rounds": 30
+    },
+    "tuning": {
+      "enabled": false,
+      "n_iter": 20,
+      "grid": {
+        "ridge": {
+          "alpha": [
+            0.1,
+            1.0,
+            10.0,
+            100.0
+          ]
+        },
+        "random_forest": {
+          "n_estimators": [
+            100,
+            200,
+            300
+          ],
+          "max_depth": [
+            10,
+            15,
+            20,
+            null
+          ],
+          "min_samples_leaf": [
+            1,
+            3,
+            5,
+            10
+          ]
+        },
+        "xgboost": {
+          "learning_rate": [
+            0.02,
+            0.05,
+            0.1
+          ],
+          "max_depth": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "subsample": [
+            0.7,
+            0.8,
+            1.0
+          ],
+          "colsample_bytree": [
+            0.7,
+            0.8,
+            1.0
+          ]
+        }
+      }
+    },
+    "deep": {
+      "enabled": false,
+      "type": "cnn",
+      "epochs": 50,
+      "batch_size": 256,
+      "lr": 0.001,
+      "patience": 8
+    },
+    "health_thresholds": {
+      "critical": 30,
+      "warning": 60
+    }
+  }
+}

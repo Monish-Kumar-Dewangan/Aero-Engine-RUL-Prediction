@@ -1,0 +1,3 @@
+model,eval_unit,protocol,n_samples,mae,rmse,r2,nasa_score_sum,nasa_score_mean,n_true_rul_above_cap
+dummy_mean,test_last_window,A,100,34.83,41.94179565195834,-0.09542924463608071,33354.47175535112,333.5447175535112,11
+dummy_mean,test_last_window,B,100,35.9,43.06703554245684,-0.07406462561807858,33629.230598368384,336.29230598368383,11
