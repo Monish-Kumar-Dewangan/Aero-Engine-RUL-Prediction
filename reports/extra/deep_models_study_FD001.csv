@@ -1,0 +1,3 @@
+subset,model,architecture,best_epochs,max_epochs,batch_size,val_cut_rmse,val_cut_mae,val_cut_nasa_mean,val_window_rmse,val_window_mae
+FD001,deep_cnn,CNN,5,50,256,13.813,10.322,4.035,13.203,9.619
+FD001,deep_lstm,LSTM,7,50,256,14.347,9.921,4.133,13.81,9.169

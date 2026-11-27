@@ -1,0 +1,110 @@
+# config_v2.yaml: Frozen configuration for Model Improvement v2.
+# Developed and selected strictly via validation-cut and CV out-of-fold metrics (Rule R9).
+# Baseline config.yaml remains untouched.
+
+# ---------------------------------------------------------------- general
+seed: 42                  # one seed drives numpy, random, sklearn, xgboost, torch
+subset: FD001             # FD001 | FD002 | FD003 | FD004
+
+# ---------------------------------------------------------------- labels
+# RUL cap ablation confirmed 125 as optimal:
+# - Cap 100 degraded Protocol B CV RMSE by +7.35 cycles.
+# - Cap 150 degraded near-failure (RUL <= 30) MAE from 3.027 to 3.460 cycles.
+rul_cap: 125
+
+# ---------------------------------------------------------------- windows
+# Window size ablation confirmed window_size: 40 as the clear winner across all 4 subsets:
+# - FD001: 13.583 vs 14.991 baseline (-1.408 cycles)
+# - FD002: 15.069 vs 16.984 baseline (-1.916 cycles)
+# - FD003: 12.082 vs 14.027 baseline (-1.946 cycles)
+# - FD004: 15.480 vs 16.432 baseline (-0.952 cycles)
+window_size: 40
+
+# ---------------------------------------------------------------- features
+# Feature set ablation confirmed v1 (with least-squares slope) is superior to v2:
+# Dropping slope and adding noisy cycle-to-cycle diffs degraded tree models by > 4.3 cycles.
+feature_set: v1
+
+# ---------------------------------------------------------------- preprocessing
+constant_std_threshold: 1.0e-6
+
+condition_clusters:
+  FD001: 1
+  FD002: 6
+  FD003: 1
+  FD004: 6
+
+# ---------------------------------------------------------------- split protocol (by ENGINE id)
+val_fraction: 0.2         # size of the VALIDATION POOL (fraction of training engines)
+cv_folds: 5               # GroupKFold folds inside cv_pool only
+cuts_per_engine: 10       # simulated test-style truncation points per engine for CV
+val_cuts_per_engine: 30   # more cuts for validation: less noise in early stopping and selection
+cut_min_history: 30       # earliest cut cycle (clamped to L-1 for very short engines)
+
+# ---------------------------------------------------------------- models
+models:
+  - ridge
+  - random_forest
+  - xgboost
+allow_partial_models: false
+
+reference_models:
+  - dummy_mean
+
+selection:
+  complexity_order:
+    - ridge
+    - random_forest
+    - xgboost
+    - deep_cnn
+    - deep_lstm
+
+ridge:
+  alpha: 1.0
+
+random_forest:
+  n_estimators: 200
+  max_depth: 15
+  min_samples_leaf: 5
+  n_jobs: -1
+
+xgboost:
+  n_estimators: 1000      # UPPER LIMIT; early stopping picks the real tree count
+  learning_rate: 0.05
+  max_depth: 5
+  subsample: 0.8
+  colsample_bytree: 0.8
+  early_stopping_rounds: 30
+
+# ---------------------------------------------------------------- optional tuning
+# Tuning did not beat CV noise (diff < sigma_CV); kept disabled per instruction.
+tuning:
+  enabled: false
+  n_iter: 20
+  grid:
+    ridge:
+      alpha: [0.1, 1.0, 10.0, 100.0]
+    random_forest:
+      n_estimators: [100, 200, 300]
+      max_depth: [10, 15, 20, null]
+      min_samples_leaf: [1, 3, 5, 10]
+    xgboost:
+      learning_rate: [0.02, 0.05, 0.1]
+      max_depth: [3, 4, 5, 6]
+      subsample: [0.7, 0.8, 1.0]
+      colsample_bytree: [0.7, 0.8, 1.0]
+
+# ---------------------------------------------------------------- optional deep model
+# Evaluated CNN and LSTM with PyTorch; neither beat XGBoost on validation cuts.
+deep:
+  enabled: false
+  type: cnn
+  epochs: 50
+  batch_size: 256
+  lr: 0.001
+  patience: 8
+
+# ---------------------------------------------------------------- demo app
+health_thresholds:
+  critical: 30
+  warning: 60

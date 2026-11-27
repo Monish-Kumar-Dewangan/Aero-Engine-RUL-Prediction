@@ -1,0 +1,5 @@
+subset,model,variant,params,val_cut_rmse,cv_cut_rmse_mean,cv_cut_rmse_std,cv_oof_rmse,best_n_estimators,val_diff_vs_default,cv_diff_vs_default,beats_cv_noise
+FD001,random_forest,default,"{'n_estimators': 200, 'max_depth': 15, 'min_samples_leaf': 5}",15.18,17.037,1.777,17.111,,0.0,0.0,False
+FD001,random_forest,tuned,"{'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200}",15.004,16.985,1.813,17.062,,-0.176,-0.052,False
+FD001,xgboost,default,"{'learning_rate': 0.05, 'max_depth': 5, 'subsample': 0.8, 'colsample_bytree': 0.8}",13.537,14.991,1.78,15.075,193.0,0.0,0.0,False
+FD001,xgboost,tuned,"{'colsample_bytree': 0.7, 'learning_rate': 0.02, 'max_depth': 5, 'subsample': 0.8}",13.447,14.664,1.893,14.761,426.0,-0.09,-0.327,False
