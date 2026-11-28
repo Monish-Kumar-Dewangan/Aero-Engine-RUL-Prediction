@@ -1,0 +1,8 @@
+method,approach,parameter,rmse,mae,late_share_pct,mean_late_error,nasa_score_mean,near_failure_mae
+Random Forest (baseline),standard_mse,default,15.18,10.975,56.0,13.94,6.693,3.649
+XGBoost (baseline),standard_mse,default,13.537,9.698,54.3,12.45,4.356,3.027
+XGBoost Asymmetric (w=1.5),asymmetric_loss,w_late=1.5,13.429,9.763,50.3,12.44,4.194,2.773
+XGBoost Asymmetric (w=2.0),asymmetric_loss,w_late=2.0,13.233,9.676,49.5,12.09,3.869,2.979
+XGBoost Asymmetric (w=3.0),asymmetric_loss,w_late=3.0,13.463,9.722,49.2,11.92,4.262,2.857
+XGBoost + CV OOF Mean Shift,cv_oof_bias_correction,delta=2.09,13.1,9.68,46.8,12.19,3.682,2.775
+XGBoost + CV OOF NASA Shift,cv_oof_bias_correction,delta=7.28,13.392,10.782,32.3,11.5,2.857,5.513
