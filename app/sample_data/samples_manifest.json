@@ -1,0 +1,103 @@
+{
+  "samples": [
+    {
+      "file": "synthetic_FD001_engine60.csv",
+      "source": "synthetic",
+      "subset": "FD001",
+      "unit_id": 60,
+      "n_cycles": 170,
+      "noise_fraction": 0.015,
+      "seed": 42,
+      "derived_from": "training engine 60 plus noise, cut before failure",
+      "note": "SYNTHETIC: interface demo only, not an accuracy demonstration"
+    },
+    {
+      "file": "synthetic_FD001_engine22.csv",
+      "source": "synthetic",
+      "subset": "FD001",
+      "unit_id": 22,
+      "n_cycles": 108,
+      "noise_fraction": 0.015,
+      "seed": 42,
+      "derived_from": "training engine 22 plus noise, cut before failure",
+      "note": "SYNTHETIC: interface demo only, not an accuracy demonstration"
+    },
+    {
+      "file": "synthetic_FD001_engine57.csv",
+      "source": "synthetic",
+      "subset": "FD001",
+      "unit_id": 57,
+      "n_cycles": 41,
+      "noise_fraction": 0.015,
+      "seed": 42,
+      "derived_from": "training engine 57 plus noise, cut before failure",
+      "note": "SYNTHETIC: interface demo only, not an accuracy demonstration"
+    },
+    {
+      "file": "synthetic_FD002_engine248.csv",
+      "source": "synthetic",
+      "subset": "FD002",
+      "unit_id": 248,
+      "n_cycles": 128,
+      "noise_fraction": 0.015,
+      "seed": 42,
+      "derived_from": "training engine 248 plus noise, cut before failure",
+      "note": "SYNTHETIC: interface demo only, not an accuracy demonstration"
+    },
+    {
+      "file": "synthetic_FD002_engine234.csv",
+      "source": "synthetic",
+      "subset": "FD002",
+      "unit_id": 234,
+      "n_cycles": 33,
+      "noise_fraction": 0.015,
+      "seed": 42,
+      "derived_from": "training engine 234 plus noise, cut before failure",
+      "note": "SYNTHETIC: interface demo only, not an accuracy demonstration"
+    },
+    {
+      "file": "synthetic_FD002_engine246.csv",
+      "source": "synthetic",
+      "subset": "FD002",
+      "unit_id": 246,
+      "n_cycles": 72,
+      "noise_fraction": 0.015,
+      "seed": 42,
+      "derived_from": "training engine 246 plus noise, cut before failure",
+      "note": "SYNTHETIC: interface demo only, not an accuracy demonstration"
+    },
+    {
+      "file": "synthetic_FD004_engine47.csv",
+      "source": "synthetic",
+      "subset": "FD004",
+      "unit_id": 47,
+      "n_cycles": 300,
+      "noise_fraction": 0.015,
+      "seed": 42,
+      "derived_from": "training engine 47 plus noise, cut before failure",
+      "note": "SYNTHETIC: interface demo only, not an accuracy demonstration"
+    },
+    {
+      "file": "synthetic_FD004_engine90.csv",
+      "source": "synthetic",
+      "subset": "FD004",
+      "unit_id": 90,
+      "n_cycles": 149,
+      "noise_fraction": 0.015,
+      "seed": 42,
+      "derived_from": "training engine 90 plus noise, cut before failure",
+      "note": "SYNTHETIC: interface demo only, not an accuracy demonstration"
+    },
+    {
+      "file": "synthetic_FD004_engine150.csv",
+      "source": "synthetic",
+      "subset": "FD004",
+      "unit_id": 150,
+      "n_cycles": 74,
+      "noise_fraction": 0.015,
+      "seed": 42,
+      "derived_from": "training engine 150 plus noise, cut before failure",
+      "note": "SYNTHETIC: interface demo only, not an accuracy demonstration"
+    }
+  ]
+}
